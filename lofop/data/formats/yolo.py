@@ -68,14 +68,15 @@ class YoloAdapter(DatasetAdapter):
             sample = Sample(image=image_file.name, width=width, height=height)
             label_file = labels_dir / f"{image_file.stem}.txt"
             if label_file.is_file():
-                sample.annotations = self._parse_label_file(
+                sample.annotations = type(self)._parse_label_file(
                     label_file, width, height, len(class_names)
                 )
             dataset.add_sample(sample)
         return dataset
 
+    @staticmethod
     def _parse_label_file(
-        self, path: Path, width: int, height: int, num_classes: int
+        path: Path, width: int, height: int, num_classes: int
     ) -> list[BoxAnnotation]:
         annotations = []
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
