@@ -104,13 +104,15 @@ class TestDatasetWiring:
             canonical, image_size=64, augment=True, strong_augment=strong,
         )
 
-    def test_default_path_unchanged(self, tmp_path):
+    @staticmethod
+    def test_default_path_unchanged(tmp_path):
         dataset = TestDatasetWiring._dataset(tmp_path, strong=False)
         image, target = dataset[0]
         assert image.shape == (3, 64, 64)
         assert target["boxes"].shape == (1, 4)
 
-    def test_strong_augment_yields_valid_items(self, tmp_path):
+    @staticmethod
+    def test_strong_augment_yields_valid_items(tmp_path):
         random.seed(0)
         dataset = TestDatasetWiring._dataset(tmp_path, strong=True)
         for index in range(len(dataset)):

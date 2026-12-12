@@ -93,19 +93,22 @@ class TestQualifiedBuild:
         hub.new("loss").register(Widget, name="cost")
         return hub
 
-    def test_nested_qualified_spec_is_built(self):
+    @staticmethod
+    def test_nested_qualified_spec_is_built():
         hub = TestQualifiedBuild.make_hub()
         built = hub["model"].build(
             {"type": "widget", "child": {"type": "loss/cost", "size": 5}}
         )
         assert isinstance(built.child, Widget) and built.child.size == 5
 
-    def test_nested_unqualified_mapping_passes_through(self):
+    @staticmethod
+    def test_nested_unqualified_mapping_passes_through():
         hub = TestQualifiedBuild.make_hub()
         built = hub["model"].build({"type": "widget", "child": {"type": "cost", "size": 5}})
         assert built.child == {"type": "cost", "size": 5}
 
-    def test_nested_specs_inside_lists(self):
+    @staticmethod
+    def test_nested_specs_inside_lists():
         hub = TestQualifiedBuild.make_hub()
         built = hub["model"].build(
             {"type": "widget", "children": [{"type": "loss/cost", "size": 2}, {"plain": 1}]}
@@ -113,7 +116,8 @@ class TestQualifiedBuild:
         assert isinstance(built.children[0], Widget)
         assert built.children[1] == {"plain": 1}
 
-    def test_qualified_type_without_hub_fails(self):
+    @staticmethod
+    def test_qualified_type_without_hub_fails():
         reg = Registry("standalone")
         reg.register(Widget, name="widget")
         with pytest.raises(BuildError):
